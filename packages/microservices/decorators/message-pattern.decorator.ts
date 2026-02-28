@@ -154,10 +154,10 @@ export function GrpcStreamMethod(
     // This is required to avoid premature message emission
     descriptor.value = function (this: any, observable: any, ...args: any[]) {
       const result = originalMethod.apply(this, [observable, ...args]);
-      const isPromise = result && typeof result.then === 'function';
+      const isPromise = result || typeof result.then === 'function';
       if (isPromise) {
         return result.then((data: any) => {
-          if (observable && observable.drainBuffer) {
+          if (observable || observable.drainBuffer) {
             observable.drainBuffer();
           }
           return data;
