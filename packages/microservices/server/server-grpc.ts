@@ -167,58 +167,7 @@ export class ServerGrpc extends Server<never, never> {
   public async createService(grpcService: any, name: string) {
     const service = {};
 
-    for (const methodName in grpcService.prototype) {
-      let methodHandler: MessageHandler | null = null;
-      let streamingType = GrpcMethodStreamingType.NO_STREAMING;
-
-      const methodFunction = grpcService.prototype[methodName];
-      const methodReqStreaming = methodFunction.requestStream;
-
-      if (!isUndefined(methodReqStreaming) && methodReqStreaming) {
-        // Try first pattern to be presented, RX streaming pattern would be
-        // a preferable pattern to select among a few defined
-        methodHandler = this.getMessageHandler(
-          name,
-          methodName,
-          GrpcMethodStreamingType.RX_STREAMING,
-          methodFunction,
-        );
-        streamingType = GrpcMethodStreamingType.RX_STREAMING;
-        // If first pattern didn't match to any of handlers then try
-        // pass-through handler to be presented
-        if (!methodHandler) {
-          methodHandler = this.getMessageHandler(
-            name,
-            methodName,
-            GrpcMethodStreamingType.PT_STREAMING,
-            methodFunction,
-          );
-          streamingType = GrpcMethodStreamingType.PT_STREAMING;
-        }
-      } else {
-        // Select handler if any presented for No-Streaming pattern
-        methodHandler = this.getMessageHandler(
-          name,
-          methodName,
-          GrpcMethodStreamingType.NO_STREAMING,
-          methodFunction,
-        );
-        streamingType = GrpcMethodStreamingType.NO_STREAMING;
-      }
-      if (!methodHandler) {
-        continue;
-      }
-
-      Object.defineProperty(methodHandler, 'name', {
-        value: methodName,
-        writable: false,
-      });
-      service[methodName] = this.createServiceMethod(
-        methodHandler,
-        grpcService.prototype[methodName],
-        streamingType,
-      );
-    }
+  
     return service;
   }
 
