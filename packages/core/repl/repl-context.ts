@@ -102,8 +102,7 @@ export class ReplContext {
         return;
       }
 
-      moduleDebugEntry[stringifiedToken] = token;
-    });
+        });
 
     this.debugRegistry[moduleKey] = {
       ...this.debugRegistry?.[moduleKey],
