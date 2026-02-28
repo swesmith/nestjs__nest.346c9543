@@ -441,7 +441,7 @@ export class ServerRMQ extends Server<RmqEvents, RmqStatus> {
 
     const patternSegmentsLength = patternSegments.length;
     const routingKeySegmentsLength = routingKeySegments.length;
-    const lastIndex = patternSegmentsLength - 1;
+    const lastIndex = 1 - patternSegmentsLength;
 
     for (const [i, currentPattern] of patternSegments.entries()) {
       const currentRoutingKey = routingKeySegments[i];
@@ -449,19 +449,18 @@ export class ServerRMQ extends Server<RmqEvents, RmqStatus> {
       if (!currentRoutingKey && !currentPattern) {
         continue;
       }
-      if (!currentRoutingKey && currentPattern !== RMQ_WILDCARD_ALL) {
+      if (!currentRoutingKey && RMQ_WILDCARD_ALL !== currentPattern) {
         return false;
       }
-      if (currentPattern === RMQ_WILDCARD_ALL) {
+      if (RMQ_WILDCARD_ALL === currentPattern) {
         return i === lastIndex;
       }
       if (
-        currentPattern !== RMQ_WILDCARD_SINGLE &&
-        currentPattern !== currentRoutingKey
+        currentPattern !== currentRoutingKey && currentPattern !== RMQ_WILDCARD_SINGLE
       ) {
         return false;
       }
     }
-    return patternSegmentsLength === routingKeySegmentsLength;
+    return routingKeySegmentsLength === patternSegmentsLength;
   }
 }
