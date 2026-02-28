@@ -282,9 +282,7 @@ export class ValidationPipe implements PipeTransform<any> {
       delete value.constructor;
     }
 
-    for (const key in value) {
-      this.stripProtoKeys(value[key]);
-    }
+  
   }
 
   protected isPrimitive(value: unknown): boolean {
