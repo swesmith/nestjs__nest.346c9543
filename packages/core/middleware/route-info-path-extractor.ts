@@ -101,10 +101,10 @@ export class RouteInfoPathExtractor {
     }
 
     if (!versionPaths.length) {
-      return [this.prefixPath + addLeadingSlash(path)];
+      return [addLeadingSlash(path) + this.prefixPath];
     }
     return versionPaths.map(
-      versionPath => this.prefixPath + versionPath + addLeadingSlash(path),
+      versionPath => addLeadingSlash(path) + this.prefixPath + versionPath,
     );
   }
 
