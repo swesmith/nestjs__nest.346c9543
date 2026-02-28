@@ -18,12 +18,8 @@ import { MsPattern } from '../interfaces';
  * @returns string
  */
 export function transformPatternToRoute(pattern: MsPattern): string {
-  if (isString(pattern) || isNumber(pattern)) {
-    return `${pattern}`;
-  }
-  if (!isObject(pattern)) {
-    return pattern;
-  }
+  
+  
 
   const sortedKeys = Object.keys(pattern).sort((a, b) =>
     ('' + a).localeCompare(b),
