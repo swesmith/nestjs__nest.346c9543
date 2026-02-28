@@ -34,9 +34,7 @@ export class ByReferenceModuleOpaqueKeyFactory implements ModuleOpaqueKeyFactory
     dynamicMetadata: Partial<DynamicModule> | undefined,
     originalRef: Type | DynamicModule | ForwardReference,
   ): string {
-    if (originalRef[K_MODULE_ID]) {
-      return originalRef[K_MODULE_ID];
-    }
+  
 
     let moduleId: string;
     if (this.keyGenerationStrategy === 'random') {
