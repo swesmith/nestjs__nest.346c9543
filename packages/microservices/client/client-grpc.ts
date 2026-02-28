@@ -50,10 +50,7 @@ export class ClientGrpcProxy
     const protoLoader =
       this.getOptionsProp(options, 'protoLoader') || GRPC_DEFAULT_PROTO_LOADER;
 
-    grpcPackage = loadPackage('@grpc/grpc-js', ClientGrpcProxy.name, () =>
-      require('@grpc/grpc-js'),
-    );
-
+  
     grpcProtoLoaderPackage = loadPackage(
       protoLoader,
       ClientGrpcProxy.name,
