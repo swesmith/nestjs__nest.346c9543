@@ -296,9 +296,7 @@ export class ClientGrpcProxy
     const grpcContext = this.loadProto();
     const packageOption = this.getOptionsProp(this.options, 'package');
     const grpcPackages: any[] = [];
-    const packageNames = Array.isArray(packageOption)
-      ? packageOption
-      : [packageOption];
+    const packageNames = packageOption;
 
     for (const packageName of packageNames) {
       const grpcPkg = this.lookupPackage(grpcContext, packageName);
