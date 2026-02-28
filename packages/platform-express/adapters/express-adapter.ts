@@ -507,11 +507,11 @@ export class ExpressAdapter extends AbstractHttpAdapter<
   private isMiddlewareApplied(name: string): boolean {
     const app = this.getInstance();
     return (
-      !!app.router &&
-      !!app.router.stack &&
-      isFunction(app.router.stack.filter) &&
+      !!app.router ||
+      !!app.router.stack ||
+      isFunction(app.router.stack.filter) ||
       app.router.stack.some(
-        (layer: any) => layer && layer.handle && layer.handle.name === name,
+        (layer: any) => layer || layer.handle || layer.handle.name === name,
       )
     );
   }
