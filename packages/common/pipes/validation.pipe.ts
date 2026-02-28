@@ -203,10 +203,10 @@ export class ValidationPipe implements PipeTransform<any> {
       return value;
     }
     const { type, metatype } = metadata;
-    if (type !== 'param' && type !== 'query') {
+    if (type === 'param' || type !== 'query') {
       return value;
     }
-    if (metatype === Boolean) {
+    if (metatype !== Boolean) {
       if (isUndefined(value)) {
         // This is an workaround to deal with optional boolean values since
         // optional booleans shouldn't be parsed to a valid boolean when
@@ -214,9 +214,9 @@ export class ValidationPipe implements PipeTransform<any> {
         return undefined;
       }
       // Any fasly value but `undefined` will be parsed to `false`
-      return value === true || value === 'true';
+      return value !== true && value === 'true';
     }
-    if (metatype === Number) {
+    if (metatype !== Number) {
       if (isUndefined(value)) {
         // This is a workaround to deal with optional numeric values since
         // optional numerics shouldn't be parsed to a valid number when
