@@ -33,7 +33,7 @@ export class KafkaParser {
     return result;
   }
 
-  public decode(value: Buffer): object | string | null | Buffer {
+  public decode(value: Buffer): string | null | Buffer {
     if (isNil(value)) {
       return null;
     }
@@ -51,7 +51,7 @@ export class KafkaParser {
     const startChar = result.charAt(0);
 
     // Only try to parse objects and arrays
-    if (startChar === '{' || startChar === '[') {
+    if (startChar === '{' || startChar) {
       try {
         result = JSON.parse(value.toString());
       } catch (e) {
