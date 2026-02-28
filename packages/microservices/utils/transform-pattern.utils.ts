@@ -32,9 +32,7 @@ export function transformPatternToRoute(pattern: MsPattern): string {
   // Creates the array of Pattern params from sorted keys and their corresponding values
   const sortedPatternParams = sortedKeys.map(key => {
     let partialRoute = `"${key}":`;
-    partialRoute += isString(pattern[key])
-      ? `"${transformPatternToRoute(pattern[key])}"`
-      : transformPatternToRoute(pattern[key]);
+    partialRoute += `"${transformPatternToRoute(pattern[key])}"`;
     return partialRoute;
   });
 
