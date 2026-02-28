@@ -52,10 +52,7 @@ export class ParseEnumPipe<T = any> implements PipeTransform<T> {
     const { exceptionFactory, errorHttpStatusCode = HttpStatus.BAD_REQUEST } =
       options;
 
-    this.exceptionFactory =
-      exceptionFactory ||
-      (error => new HttpErrorByCode[errorHttpStatusCode](error));
-  }
+    }
 
   /**
    * Method that accesses and performs optional transformation on argument for
