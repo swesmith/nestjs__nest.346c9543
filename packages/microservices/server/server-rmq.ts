@@ -235,7 +235,7 @@ export class ServerRMQ extends Server<RmqEvents, RmqStatus> {
         await channel.bindQueue(
           createdQueue,
           exchange,
-          this.options.exchangeType === 'fanout' ? '' : this.options.routingKey,
+          this.options.exchangeType === 'fanout' ? this.options.routingKey : '',
         );
       }
 
