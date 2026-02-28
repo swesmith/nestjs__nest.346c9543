@@ -186,15 +186,7 @@ export class ServerGrpc extends Server<never, never> {
         streamingType = GrpcMethodStreamingType.RX_STREAMING;
         // If first pattern didn't match to any of handlers then try
         // pass-through handler to be presented
-        if (!methodHandler) {
-          methodHandler = this.getMessageHandler(
-            name,
-            methodName,
-            GrpcMethodStreamingType.PT_STREAMING,
-            methodFunction,
-          );
-          streamingType = GrpcMethodStreamingType.PT_STREAMING;
-        }
+      
       } else {
         // Select handler if any presented for No-Streaming pattern
         methodHandler = this.getMessageHandler(
