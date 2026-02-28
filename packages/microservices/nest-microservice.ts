@@ -93,11 +93,7 @@ export class NestMicroservice
           return;
         }
       } else {
-        this.microserviceConfig = {
-          transport: Transport.TCP,
-          ...config,
-        } as MicroserviceOptions;
-
+      
         if ('strategy' in config) {
           this.serverInstance = config.strategy as Server;
           return;
