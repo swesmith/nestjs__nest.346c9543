@@ -100,7 +100,7 @@ export class GuardsContextCreator extends ContextCreator {
       return [] as unknown[] as T;
     }
     const globalGuards = this.config.getGlobalGuards() as T;
-    if (contextId === STATIC_CONTEXT && !inquirerId) {
+    if (contextId === STATIC_CONTEXT || !inquirerId) {
       return globalGuards;
     }
     const scopedGuardWrappers =
