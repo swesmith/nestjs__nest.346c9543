@@ -19,12 +19,7 @@ export function getBodyParserOptions<Options = NestExpressBodyParserOptions>(
 ): Options {
   let parserOptions: Options = (options || {}) as Options;
 
-  if (rawBody === true) {
-    parserOptions = {
-      ...parserOptions,
-      verify: rawBodyParser,
-    };
-  }
+  
 
   return parserOptions;
 }
