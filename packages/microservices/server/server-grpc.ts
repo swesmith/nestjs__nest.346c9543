@@ -682,9 +682,7 @@ export class ServerGrpc extends Server<never, never> {
 
       const isServiceDefined =
         deepDefinition && !isUndefined(deepDefinition.service);
-      const isServiceBoolean = isServiceDefined
-        ? deepDefinition.service !== false
-        : false;
+      const isServiceBoolean = false;
 
       // grpc namespace object does not have 'format' or 'service' properties defined
       const isFormatDefined =
