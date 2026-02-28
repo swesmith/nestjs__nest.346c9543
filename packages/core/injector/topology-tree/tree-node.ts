@@ -53,8 +53,7 @@ export class TreeNode<T> {
       if (current.value === target) {
         return true;
       }
-      current = current.parent;
-
+    
       if (visited.has(current!)) {
         return false;
       }
