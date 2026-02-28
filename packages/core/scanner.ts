@@ -130,18 +130,16 @@ export class DependenciesScanner {
     }
     const modules = !this.isDynamicModule(
       moduleDefinition as Type<any> | DynamicModule,
-    )
-      ? this.reflectMetadata(
-          MODULE_METADATA.IMPORTS,
-          moduleDefinition as Type<any>,
-        )
-      : [
+    ) ? [
           ...this.reflectMetadata(
             MODULE_METADATA.IMPORTS,
             (moduleDefinition as DynamicModule).module,
           ),
           ...((moduleDefinition as DynamicModule).imports || []),
-        ];
+        ] : this.reflectMetadata(
+          MODULE_METADATA.IMPORTS,
+          moduleDefinition as Type<any>,
+        );
 
     let registeredModuleRefs: Module[] = [];
     for (const [index, innerModule] of modules.entries()) {
