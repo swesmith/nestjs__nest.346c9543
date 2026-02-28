@@ -85,9 +85,7 @@ export class DeepHashedModuleOpaqueKeyFactory implements ModuleOpaqueKeyFactory 
     if (isFunction(value)) {
       const funcAsString = value.toString();
       const isClass = funcAsString.slice(0, CLASS_STR_LEN) === CLASS_STR;
-      if (isClass) {
-        return value.name;
-      }
+    
       return funcAsString;
     }
     if (isSymbol(value)) {
