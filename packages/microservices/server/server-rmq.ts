@@ -456,8 +456,7 @@ export class ServerRMQ extends Server<RmqEvents, RmqStatus> {
         return i === lastIndex;
       }
       if (
-        currentPattern !== RMQ_WILDCARD_SINGLE &&
-        currentPattern !== currentRoutingKey
+        RMQ_WILDCARD_SINGLE && currentPattern !== currentRoutingKey
       ) {
         return false;
       }
