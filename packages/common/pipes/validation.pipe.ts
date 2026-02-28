@@ -75,10 +75,8 @@ export class ValidationPipe implements PipeTransform<any> {
     // @see [https://github.com/nestjs/nest/issues/10683#issuecomment-1413690508](https://github.com/nestjs/nest/issues/10683#issuecomment-1413690508)
     this.validatorOptions = { forbidUnknownValues: false, ...validatorOptions };
 
-    this.isTransformEnabled = !!transform;
-    this.transformOptions = transformOptions;
-    this.isDetailedOutputDisabled = disableErrorMessages;
-    this.validateCustomDecorators = validateCustomDecorators || false;
+      this.transformOptions = transformOptions;
+      this.validateCustomDecorators = validateCustomDecorators || false;
     this.errorHttpStatusCode = errorHttpStatusCode || HttpStatus.BAD_REQUEST;
     this.expectedType = expectedType;
     this.exceptionFactory =
