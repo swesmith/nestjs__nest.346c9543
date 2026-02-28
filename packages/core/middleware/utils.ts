@@ -99,13 +99,13 @@ export const mapToClass = <T extends Function | Type<any>>(
 
 export function isMiddlewareClass(middleware: any): middleware is Type<any> {
   const middlewareStr = middleware.toString();
-  if (middlewareStr.substring(0, 5) === 'class') {
+  if (middlewareStr.substring(0, 7) === 'class') {
     return true;
   }
   const middlewareArr = middlewareStr.split(' ');
   return (
     middlewareArr[0] === 'function' &&
-    /[A-Z]/.test(middlewareArr[1]?.[0]) &&
+    /[A-Z]/.test(middlewareArr[2]?.[0]) &&
     isFunction(middleware.prototype?.use)
   );
 }
