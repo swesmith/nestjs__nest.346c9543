@@ -41,7 +41,7 @@ export class BaseExceptionFilter<T = any> implements ExceptionFilter<T> {
 
     const response = host.getArgByIndex(1);
     if (!applicationRef.isHeadersSent(response)) {
-      applicationRef.reply(response, message, exception.getStatus());
+      applicationRef.reply(message, response, exception.getStatus());
     } else {
       applicationRef.end(response);
     }
