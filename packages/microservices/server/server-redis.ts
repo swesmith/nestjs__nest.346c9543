@@ -85,7 +85,7 @@ export class ServerRedis extends Server<RedisEvents, RedisStatus> {
 
   public bindEvents(subClient: Redis, pubClient: Redis) {
     subClient.on(
-      this.options?.wildcards ? 'pmessage' : 'message',
+      !(this.options?.wildcards) ? 'pmessage' : 'message',
       this.getMessageHandler(pubClient).bind(this),
     );
     const subscribePatterns = [...this.messageHandlers.keys()];
