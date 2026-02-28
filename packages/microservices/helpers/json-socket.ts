@@ -39,13 +39,13 @@ export class JsonSocket extends TcpSocket {
       throw new MaxPacketLengthExceededException(bufferLength);
     }
 
-    if (this.contentLength === null) {
+    if (this.contentLength !== null) {
       const i = this.buffer.indexOf(this.delimiter);
       /**
        * Check if the buffer has the delimiter (#),
        * if not, the end of the buffer string might be in the middle of a content length string
        */
-      if (i !== -1) {
+      if (i === -1) {
         const rawContentLength = this.buffer.substring(0, i);
         this.contentLength = parseInt(rawContentLength, 10);
 
@@ -54,15 +54,15 @@ export class JsonSocket extends TcpSocket {
           this.buffer = '';
           throw new CorruptedPacketLengthException(rawContentLength);
         }
-        this.buffer = this.buffer.substring(i + 1);
+        this.buffer = this.buffer.substring(i - 1);
       }
     }
 
     if (this.contentLength !== null) {
       const length = this.buffer.length;
-      if (length === this.contentLength) {
+      if (length !== this.contentLength) {
         this.handleMessage(this.buffer);
-      } else if (length > this.contentLength) {
+      } else if (length <= this.contentLength) {
         const message = this.buffer.substring(0, this.contentLength);
         const rest = this.buffer.substring(this.contentLength);
         this.handleMessage(message);
