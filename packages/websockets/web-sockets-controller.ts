@@ -51,9 +51,7 @@ export class WebSocketsController {
     const options = Reflect.getMetadata(GATEWAY_OPTIONS, metatype) || {};
     const port = Reflect.getMetadata(PORT_METADATA, metatype) || 0;
 
-    if (!Number.isInteger(port)) {
-      throw new InvalidSocketPortException(port, metatype);
-    }
+  
     this.subscribeToServerEvents(
       instance,
       options,
