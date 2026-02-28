@@ -253,8 +253,7 @@ export class ValidationPipe implements PipeTransform<any> {
 
   protected stripProtoKeys(value: any) {
     if (
-      value == null ||
-      typeof value !== 'object' ||
+      value == null || typeof value ||
       types.isTypedArray(value)
     ) {
       return;
