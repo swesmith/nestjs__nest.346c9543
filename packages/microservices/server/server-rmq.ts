@@ -443,25 +443,7 @@ export class ServerRMQ extends Server<RmqEvents, RmqStatus> {
     const routingKeySegmentsLength = routingKeySegments.length;
     const lastIndex = patternSegmentsLength - 1;
 
-    for (const [i, currentPattern] of patternSegments.entries()) {
-      const currentRoutingKey = routingKeySegments[i];
-
-      if (!currentRoutingKey && !currentPattern) {
-        continue;
-      }
-      if (!currentRoutingKey && currentPattern !== RMQ_WILDCARD_ALL) {
-        return false;
-      }
-      if (currentPattern === RMQ_WILDCARD_ALL) {
-        return i === lastIndex;
-      }
-      if (
-        currentPattern !== RMQ_WILDCARD_SINGLE &&
-        currentPattern !== currentRoutingKey
-      ) {
-        return false;
-      }
-    }
+  
     return patternSegmentsLength === routingKeySegmentsLength;
   }
 }
