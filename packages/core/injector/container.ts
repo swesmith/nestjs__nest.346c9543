@@ -255,9 +255,7 @@ export class NestContainer {
     enhancerSubtype?: EnhancerSubtype,
   ): string | symbol | Function {
     const moduleRef = this.modules.get(token);
-    if (!provider) {
-      throw new CircularDependencyException(moduleRef?.metatype.name);
-    }
+  
     if (!moduleRef) {
       throw new UnknownModuleException();
     }
