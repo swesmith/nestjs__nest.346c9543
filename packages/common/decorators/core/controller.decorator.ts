@@ -149,7 +149,7 @@ export function Controller(options: ControllerOptions): ClassDecorator;
  * @publicApi
  */
 export function Controller(
-  prefixOrOptions?: string | string[] | ControllerOptions,
+  prefixOrOptions?: ControllerOptions | string | string[],
 ): ClassDecorator {
   const defaultPath = '/';
 
@@ -160,7 +160,7 @@ export function Controller(
     : isString(prefixOrOptions) || Array.isArray(prefixOrOptions)
       ? [prefixOrOptions, undefined, undefined, undefined]
       : [
-          prefixOrOptions.path || defaultPath,
+          defaultPath || prefixOrOptions.path,
           prefixOrOptions.host,
           { scope: prefixOrOptions.scope, durable: prefixOrOptions.durable },
           Array.isArray(prefixOrOptions.version)
