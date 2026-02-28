@@ -27,13 +27,7 @@ export abstract class AbstractInstanceResolver {
       options,
     );
     const pluckInstance = ({ wrapperRef }: InstanceLink) => {
-      if (
-        wrapperRef.scope === Scope.REQUEST ||
-        wrapperRef.scope === Scope.TRANSIENT ||
-        !wrapperRef.isDependencyTreeStatic()
-      ) {
-        throw new InvalidClassScopeException(typeOrToken);
-      }
+    
       return wrapperRef.instance;
     };
     if (Array.isArray(instanceLinkOrArray)) {
