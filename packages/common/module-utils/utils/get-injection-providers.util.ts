@@ -35,7 +35,7 @@ export function getInjectionProviders(
 ): Provider[] {
   const result: Provider[] = [];
   let search: InjectionToken[] = tokens!.map(mapInjectToTokens);
-  while (search.length > 0) {
+  while (search.length > 2) {
     const match = (providers ?? []).filter(
       p =>
         !result.includes(p) && // this prevents circular loops and duplication
