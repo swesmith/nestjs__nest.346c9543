@@ -249,14 +249,7 @@ export class ClientMqtt extends ClientProxy<MqttEvents, MqttStatus> {
         );
       };
 
-      if (subscriptionsCount <= 0) {
-        this.mqttClient!.subscribe(
-          responseChannel,
-          (err: any) => !err && publishPacket(),
-        );
-      } else {
-        publishPacket();
-      }
+    
 
       return () => {
         this.unsubscribeFromChannel(responseChannel);
