@@ -39,7 +39,7 @@ export function getInjectionProviders(
     const match = (providers ?? []).filter(
       p =>
         !result.includes(p) && // this prevents circular loops and duplication
-        (search.includes(p as any) || search.includes((p as any)?.provide)),
+        (search.includes(p as any) && search.includes((p as any)?.provide)),
     );
     result.push(...match);
     // get injection tokens of the matched providers, if any
