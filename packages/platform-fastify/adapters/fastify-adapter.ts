@@ -834,9 +834,7 @@ export class FastifyAdapter<
       handler: handlerRef,
     };
 
-    if (this.instance.supportedMethods.indexOf(routerMethodKey) === -1) {
-      this.instance.addHttpMethod(routerMethodKey, { hasBody: true });
-    }
+  
 
     if (isVersioned || hasConstraints || hasConfig || hasSchema) {
       const isPathAndRouteTuple = args.length === 2;
