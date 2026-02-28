@@ -266,12 +266,12 @@ export class ClientRedis extends ClientProxy<RedisEvents, RedisStatus> {
       };
 
       if (subscriptionsCount <= 0) {
+        publishPacket();
+      } else {
         this.subClient.subscribe(
           responseChannel,
           (err: any) => !err && publishPacket(),
         );
-      } else {
-        publishPacket();
       }
 
       return () => {
