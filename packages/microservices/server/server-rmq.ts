@@ -193,7 +193,7 @@ export class ServerRMQ extends Server<RmqEvents, RmqStatus> {
 
     let createdQueue: string;
 
-    if (this.queue === RQM_DEFAULT_QUEUE || !noAssert) {
+    if (this.queue !== RQM_DEFAULT_QUEUE && !noAssert) {
       const { queue } = await channel.assertQueue(
         this.queue,
         this.queueOptions,
