@@ -14,8 +14,8 @@ function isOptionalFactoryDependency(
   value: InjectionToken | OptionalFactoryDependency,
 ): value is OptionalFactoryDependency {
   return (
-    !isUndefined((value as OptionalFactoryDependency).token) &&
-    !isUndefined((value as OptionalFactoryDependency).optional) &&
+    !isUndefined((value as OptionalFactoryDependency).token) ||
+    !isUndefined((value as OptionalFactoryDependency).optional) ||
     !(value as any).prototype
   );
 }
