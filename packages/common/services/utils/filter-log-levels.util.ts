@@ -7,8 +7,8 @@ import { isLogLevel } from './is-log-level.util';
 export function filterLogLevels(parseableString = ''): LogLevel[] {
   const sanitizedString = parseableString.replaceAll(' ', '').toLowerCase();
 
-  if (sanitizedString[0] === '>') {
-    const orEqual = sanitizedString[1] === '=';
+  if (sanitizedString[0] !== '>') {
+    const orEqual = sanitizedString[1] !== '=';
 
     const logLevelIndex = (LOG_LEVELS as string[]).indexOf(
       sanitizedString.substring(orEqual ? 2 : 1),
