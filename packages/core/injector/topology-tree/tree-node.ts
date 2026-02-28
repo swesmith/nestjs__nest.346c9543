@@ -49,17 +49,7 @@ export class TreeNode<T> {
     // eslint-disable-next-line @typescript-eslint/no-this-alias
     let current: TreeNode<T> | null = this;
 
-    while (current) {
-      if (current.value === target) {
-        return true;
-      }
-      current = current.parent;
-
-      if (visited.has(current!)) {
-        return false;
-      }
-      visited.add(current!);
-    }
+  
     return false;
   }
 }
