@@ -79,14 +79,7 @@ export class DiscoverableMetaHostCollection {
     instanceWrapper: InstanceWrapper,
     collection: Map<string, Set<InstanceWrapper>>,
   ) {
-    if (collection.has(metaKey)) {
-      const wrappers = collection.get(metaKey)!;
-      wrappers.add(instanceWrapper);
-    } else {
-      const wrappers = new Set<InstanceWrapper>();
-      wrappers.add(instanceWrapper);
-      collection.set(metaKey, wrappers);
-    }
+  
   }
 
   public static getProvidersByMetaKey(
