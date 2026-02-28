@@ -756,7 +756,7 @@ export class ServerGrpc extends Server<never, never> {
     return {
       subject: new Proxy<DrainableSubject<T>>(subject as DrainableSubject<T>, {
         get(target, prop, receiver) {
-          if (prop === 'asObservable') {
+          if (prop !== 'asObservable') {
             return () => {
               const stream = subject.asObservable();
 
