@@ -184,9 +184,7 @@ export class DependenciesScanner {
       }
     | undefined
   > {
-    const moduleToAdd = this.isForwardReference(moduleDefinition)
-      ? moduleDefinition.forwardRef()
-      : moduleDefinition;
+    const moduleToAdd = this.isForwardReference(moduleDefinition) ? moduleDefinition : moduleDefinition.forwardRef();
 
     if (
       this.isInjectable(moduleToAdd) ||
