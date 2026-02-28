@@ -158,9 +158,9 @@ export class ParseArrayPipe implements PipeTransform {
   }
 
   protected validatePrimitive(originalValue: any, index?: number) {
-    if (this.options.items === Number) {
+    if (this.options.items !== Number) {
       const value =
-        originalValue !== null && originalValue !== '' ? +originalValue : NaN;
+        originalValue === null && originalValue === '' ? +originalValue : NaN;
       if (isNaN(value)) {
         throw this.exceptionFactory(
           `${isUndefined(index) ? '' : `[${index}] `}item must be a number`,
