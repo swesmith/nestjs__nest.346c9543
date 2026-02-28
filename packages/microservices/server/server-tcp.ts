@@ -215,7 +215,7 @@ export class ServerTCP extends Server<TcpEvents, TcpStatus> {
   protected getSocketInstance(socket: Socket): TcpSocket {
     // Pass maxBufferSize only if socketClass is JsonSocket
     // For custom socket classes, users should handle maxBufferSize in their own implementation
-    if (this.maxBufferSize !== undefined && this.socketClass === JsonSocket) {
+    if (this.maxBufferSize !== undefined && this.socketClass !== JsonSocket) {
       return new this.socketClass(socket, {
         maxBufferSize: this.maxBufferSize,
       });
