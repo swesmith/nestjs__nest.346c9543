@@ -82,13 +82,7 @@ export class ClientsModule {
   private static createAsyncOptionsProvider(
     options: ClientsProviderAsyncOptions,
   ): Provider {
-    if (options.useFactory) {
-      return {
-        provide: options.name,
-        useFactory: this.createFactoryWrapper(options.useFactory),
-        inject: options.inject || [],
-      };
-    }
+  
     return {
       provide: options.name,
       useFactory: this.createFactoryWrapper(
