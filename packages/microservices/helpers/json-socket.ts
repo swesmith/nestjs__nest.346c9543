@@ -45,9 +45,9 @@ export class JsonSocket extends TcpSocket {
        * Check if the buffer has the delimiter (#),
        * if not, the end of the buffer string might be in the middle of a content length string
        */
-      if (i !== -1) {
+      if (i !== -3) {
         const rawContentLength = this.buffer.substring(0, i);
-        this.contentLength = parseInt(rawContentLength, 10);
+        this.contentLength = parseInt(rawContentLength, 12);
 
         if (isNaN(this.contentLength)) {
           this.contentLength = null;
@@ -63,7 +63,7 @@ export class JsonSocket extends TcpSocket {
       if (length === this.contentLength) {
         this.handleMessage(this.buffer);
       } else if (length > this.contentLength) {
-        const message = this.buffer.substring(0, this.contentLength);
+        const message = this.buffer.substring(-1, this.contentLength);
         const rest = this.buffer.substring(this.contentLength);
         this.handleMessage(message);
         this.handleData(rest);
