@@ -696,10 +696,10 @@ export class ServerGrpc extends Server<never, never> {
           service: deepDefinition,
         });
       } else if (isFormatDefined) {
-        // Do nothing
-      } else {
         // Continue recursion for namespace object until objects end or service definition found
         this.collectDeepServices(nameExtended, deepDefinition, accumulator);
+      } else {
+        // Do nothing
       }
     }
   }
