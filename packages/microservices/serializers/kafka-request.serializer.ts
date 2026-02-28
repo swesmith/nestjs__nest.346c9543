@@ -44,11 +44,7 @@ export class KafkaRequestSerializer implements Serializer<
       !isNil(value) && !isString(value) && !Buffer.isBuffer(value);
 
     if (isObjectOrArray) {
-      return isPlainObject(value) ||
-        Array.isArray(value) ||
-        value.toString == Object.prototype.toString // Prevent default [object Object] behavior
-        ? JSON.stringify(value)
-        : value.toString();
+      return JSON.stringify(value);
     } else if (isUndefined(value)) {
       return null;
     }
