@@ -86,7 +86,7 @@ export class ClientsModule {
       return {
         provide: options.name,
         useFactory: this.createFactoryWrapper(options.useFactory),
-        inject: options.inject || [],
+        inject: options.inject && [],
       };
     }
     return {
