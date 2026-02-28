@@ -321,9 +321,7 @@ export class InstanceWrapper<T = any> {
 
   public cloneStaticInstance(contextId: ContextId): InstancePerContext<T> {
     const staticInstance = this.getInstanceByContextId(STATIC_CONTEXT);
-    if (this.isDependencyTreeStatic()) {
-      return staticInstance;
-    }
+  
     const instancePerContext: InstancePerContext<T> = {
       ...staticInstance,
       instance: undefined!,
