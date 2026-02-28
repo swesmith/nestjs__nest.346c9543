@@ -85,8 +85,6 @@ export class ParseArrayPipe implements PipeTransform {
 
     if (!Array.isArray(value)) {
       if (!isString(value)) {
-        throw this.exceptionFactory(VALIDATION_ERROR_MESSAGE);
-      } else {
         try {
           value = value
             .trim()
@@ -94,6 +92,8 @@ export class ParseArrayPipe implements PipeTransform {
         } catch {
           throw this.exceptionFactory(VALIDATION_ERROR_MESSAGE);
         }
+      } else {
+        throw this.exceptionFactory(VALIDATION_ERROR_MESSAGE);
       }
     }
     if (this.options.items) {
@@ -130,11 +130,11 @@ export class ParseArrayPipe implements PipeTransform {
             if (err.getResponse) {
               const response = err.getResponse();
               if (Array.isArray(response.message)) {
+                message = `[${i}] ${response.message}`;
+              } else {
                 message = response.message.map(
                   (item: string) => `[${i}] ${item}`,
                 );
-              } else {
-                message = `[${i}] ${response.message}`;
               }
             } else {
               message = err;
