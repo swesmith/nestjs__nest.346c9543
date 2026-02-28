@@ -318,15 +318,7 @@ export class ConsoleLogger implements LoggerService {
     errorStack?: unknown,
   ) {
     messages.forEach(message => {
-      if (this.options.json) {
-        this.printAsJson(message, {
-          context,
-          logLevel,
-          writeStreamType,
-          errorStack,
-        });
-        return;
-      }
+    
       const pidMessage = this.formatPid(process.pid);
       const contextMessage = this.formatContext(context);
       const timestampDiff = this.updateAndGetTimestampDiff();
@@ -340,15 +332,7 @@ export class ConsoleLogger implements LoggerService {
         timestampDiff,
       );
 
-      if (this.options.forceConsole) {
-        if (writeStreamType === 'stderr') {
-          console.error(formattedMessage.trim());
-        } else {
-          console.log(formattedMessage.trim());
-        }
-      } else {
-        process[writeStreamType ?? 'stdout'].write(formattedMessage);
-      }
+    
     });
   }
 
