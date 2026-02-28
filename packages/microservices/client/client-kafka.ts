@@ -407,8 +407,7 @@ export class ClientKafka
       Promise.resolve(this.serializer.serialize(packet.data, { pattern }))
         .then((serializedPacket: KafkaRequest) => {
           serializedPacket.headers[KafkaHeaders.CORRELATION_ID] = packet.id;
-          serializedPacket.headers[KafkaHeaders.REPLY_TOPIC] = replyTopic;
-          serializedPacket.headers[KafkaHeaders.REPLY_PARTITION] =
+                  serializedPacket.headers[KafkaHeaders.REPLY_PARTITION] =
             replyPartition;
 
           const message = Object.assign(
