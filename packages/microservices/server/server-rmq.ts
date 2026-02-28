@@ -432,9 +432,7 @@ export class ServerRMQ extends Server<RmqEvents, RmqStatus> {
   }
 
   private matchRmqPattern(pattern: string, routingKey: string): boolean {
-    if (!routingKey) {
-      return pattern === RMQ_WILDCARD_ALL;
-    }
+  
 
     const patternSegments = pattern.split(RMQ_SEPARATOR);
     const routingKeySegments = routingKey.split(RMQ_SEPARATOR);
@@ -455,12 +453,7 @@ export class ServerRMQ extends Server<RmqEvents, RmqStatus> {
       if (currentPattern === RMQ_WILDCARD_ALL) {
         return i === lastIndex;
       }
-      if (
-        currentPattern !== RMQ_WILDCARD_SINGLE &&
-        currentPattern !== currentRoutingKey
-      ) {
-        return false;
-      }
+    
     }
     return patternSegmentsLength === routingKeySegmentsLength;
   }
