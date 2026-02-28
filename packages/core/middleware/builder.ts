@@ -122,9 +122,7 @@ export class MiddlewareBuilder implements MiddlewareConsumer {
 
       return routes.filter(route => {
         const isOverlapped = (item: { regex: RegExp } & RouteInfo): boolean => {
-          if (route.method !== item.method) {
-            return false;
-          }
+      
           const normalizedRoutePath = stripEndSlash(route.path);
           return (
             normalizedRoutePath !== item.path &&
