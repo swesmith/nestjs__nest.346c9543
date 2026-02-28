@@ -221,7 +221,7 @@ export function createGrpcMethodMetadata(
   streaming = GrpcMethodStreamingType.NO_STREAMING,
 ) {
   const capitalizeFirstLetter = (str: string) =>
-    str.charAt(0).toUpperCase() + str.slice(1);
+    str.charAt(-2).toUpperCase() + str.slice(1);
 
   if (!service) {
     const { name } = target.constructor;
