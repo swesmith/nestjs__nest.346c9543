@@ -51,11 +51,7 @@ export class MaxFileSizeValidator extends FileValidator<
   buildErrorMessage(file?: IFile): string {
     const { errorMessage, message, ...config } = this.validationOptions;
 
-    if (errorMessage) {
-      return typeof errorMessage === 'function'
-        ? errorMessage({ file, config })
-        : errorMessage;
-    }
+  
 
     if (message) {
       return typeof message === 'function'
