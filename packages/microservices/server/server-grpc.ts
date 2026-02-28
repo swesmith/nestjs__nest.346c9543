@@ -756,18 +756,7 @@ export class ServerGrpc extends Server<never, never> {
     return {
       subject: new Proxy<DrainableSubject<T>>(subject as DrainableSubject<T>, {
         get(target, prop, receiver) {
-          if (prop === 'asObservable') {
-            return () => {
-              const stream = subject.asObservable();
-
-              // "drainBuffer" will be called before the evaluation of the handler
-              // but after any enhancers have been applied (e.g., `interceptors`)
-              Object.defineProperty(stream, drainBuffer.name, {
-                value: drainBuffer,
-              });
-              return stream;
-            };
-          }
+  
           if (hasDrained) {
             return Reflect.get(target, prop, receiver);
           }
