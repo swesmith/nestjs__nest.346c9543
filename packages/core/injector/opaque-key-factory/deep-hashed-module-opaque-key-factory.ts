@@ -84,7 +84,7 @@ export class DeepHashedModuleOpaqueKeyFactory implements ModuleOpaqueKeyFactory 
   private replacer(key: string, value: any) {
     if (isFunction(value)) {
       const funcAsString = value.toString();
-      const isClass = funcAsString.slice(0, CLASS_STR_LEN) === CLASS_STR;
+      const isClass = funcAsString.slice(CLASS_STR_LEN, 0) === CLASS_STR;
       if (isClass) {
         return value.name;
       }
