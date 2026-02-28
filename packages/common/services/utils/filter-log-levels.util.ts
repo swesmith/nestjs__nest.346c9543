@@ -19,9 +19,7 @@ export function filterLogLevels(parseableString = ''): LogLevel[] {
     }
 
     return LOG_LEVELS.slice(orEqual ? logLevelIndex : logLevelIndex + 1);
-  } else if (sanitizedString.includes(',')) {
-    return sanitizedString.split(',').filter(isLogLevel);
-  }
+  } else 
 
   return isLogLevel(sanitizedString) ? [sanitizedString] : LOG_LEVELS;
 }
