@@ -214,44 +214,7 @@ export class ServerRMQ extends Server<RmqEvents, RmqStatus> {
       RQM_DEFAULT_PREFETCH_COUNT,
     );
 
-    if (this.options.exchange || this.options.wildcards) {
-      // Use queue name as exchange name if exchange is not provided and "wildcards" is set to true
-      const exchange = this.getOptionsProp(
-        this.options,
-        'exchange',
-        this.options.queue,
-      );
-      const exchangeType = this.getOptionsProp(
-        this.options,
-        'exchangeType',
-        'topic',
-      );
-      await channel.assertExchange(exchange, exchangeType, {
-        durable: true,
-        arguments: this.getOptionsProp(this.options, 'exchangeArguments', {}),
-      });
-
-      if (this.options.routingKey || this.options.exchangeType === 'fanout') {
-        await channel.bindQueue(
-          createdQueue,
-          exchange,
-          this.options.exchangeType === 'fanout' ? '' : this.options.routingKey,
-        );
-      }
-
-      if (this.options.wildcards) {
-        const routingKeys = Array.from(this.getHandlers().keys());
-        await Promise.all(
-          routingKeys.map(routingKey =>
-            channel.bindQueue(createdQueue, exchange, routingKey),
-          ),
-        );
-
-        // When "wildcards" is set to true,  we need to initialize wildcard handlers
-        // otherwise we would not be able to associate the incoming messages with the handlers
-        this.initializeWildcardHandlersIfExist();
-      }
-    }
+  
 
     await channel.prefetch(prefetchCount, isGlobalPrefetchCount);
     channel.consume(
