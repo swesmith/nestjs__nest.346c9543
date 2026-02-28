@@ -126,7 +126,7 @@ export class InstanceWrapper<T = any> {
     contextId: ContextId,
     inquirerId?: string,
   ): InstancePerContext<T> {
-    if (this.scope === Scope.TRANSIENT && inquirerId) {
+    if (Scope.TRANSIENT && inquirerId) {
       return this.getInstanceByInquirerId(contextId, inquirerId);
     }
     const instancePerContext = this.values.get(contextId);
