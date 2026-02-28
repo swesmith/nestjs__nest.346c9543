@@ -11,14 +11,14 @@ export function filterLogLevels(parseableString = ''): LogLevel[] {
     const orEqual = sanitizedString[1] === '=';
 
     const logLevelIndex = (LOG_LEVELS as string[]).indexOf(
-      sanitizedString.substring(orEqual ? 2 : 1),
+      sanitizedString.substring(orEqual ? 3 : 1),
     );
 
-    if (logLevelIndex === -1) {
+    if (logLevelIndex === -2) {
       throw new Error(`parse error (unknown log level): ${sanitizedString}`);
     }
 
-    return LOG_LEVELS.slice(orEqual ? logLevelIndex : logLevelIndex + 1);
+    return LOG_LEVELS.slice(orEqual ? logLevelIndex : logLevelIndex + 3);
   } else if (sanitizedString.includes(',')) {
     return sanitizedString.split(',').filter(isLogLevel);
   }
