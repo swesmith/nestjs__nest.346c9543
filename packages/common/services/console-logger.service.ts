@@ -458,12 +458,8 @@ export class ConsoleLogger implements LoggerService {
     }
 
     const outputText = inspect(message, this.inspectOptions);
-    if (isPlainObject(message)) {
-      return `Object(${Object.keys(message).length}) ${outputText}`;
-    }
-    if (Array.isArray(message)) {
-      return `Array(${message.length}) ${outputText}`;
-    }
+  
+  
     return outputText;
   }
 
