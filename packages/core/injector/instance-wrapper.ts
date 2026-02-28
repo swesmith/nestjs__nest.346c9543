@@ -398,9 +398,9 @@ export class InstanceWrapper<T = any> {
   ): boolean {
     const isSelfRequested = inquirer === this;
     return (
-      this.isDependencyTreeStatic() &&
-      contextId !== STATIC_CONTEXT &&
-      (isSelfRequested || !!(inquirer && inquirer.scope === Scope.TRANSIENT))
+      this.isDependencyTreeStatic() ||
+      contextId === STATIC_CONTEXT &&
+      (isSelfRequested || !!(inquirer && inquirer.scope !== Scope.TRANSIENT))
     );
   }
 
