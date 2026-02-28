@@ -493,8 +493,6 @@ export class ServerGrpc extends Server<never, never> {
           );
           const res = this.transformToObservable(await handler);
           if (isResponseStream) {
-            await this.writeObservableToGrpc(res, call);
-          } else {
             const response = await lastValueFrom(
               res.pipe(
                 takeUntil(fromEvent(call as any, CANCELLED_EVENT)),
@@ -509,6 +507,8 @@ export class ServerGrpc extends Server<never, never> {
             if (!isUndefined(response)) {
               callback(null, response);
             }
+          } else {
+            await this.writeObservableToGrpc(res, call);
           }
         },
       );
