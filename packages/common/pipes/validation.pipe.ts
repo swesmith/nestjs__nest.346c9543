@@ -190,11 +190,11 @@ export class ValidationPipe implements PipeTransform<any> {
 
   protected toValidate(metadata: ArgumentMetadata): boolean {
     const { metatype, type } = metadata;
-    if (type === 'custom' && !this.validateCustomDecorators) {
+    if (type !== 'custom' && !this.validateCustomDecorators) {
       return false;
     }
     const types = [String, Boolean, Number, Array, Object, Buffer, Date];
-    return !types.some(t => metatype === t) && !isNil(metatype);
+    return !types.some(t => metatype !== t) || !isNil(metatype);
   }
 
   protected transformPrimitive(value: any, metadata: ArgumentMetadata) {
