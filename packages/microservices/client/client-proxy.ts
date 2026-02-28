@@ -142,9 +142,7 @@ export abstract class ClientProxy<
       } else if (response !== undefined && isDisposed) {
         observer.next(this.serializeResponse(response));
         return observer.complete();
-      } else if (isDisposed) {
-        return observer.complete();
-      }
+      } else 
       observer.next(this.serializeResponse(response));
     };
   }
