@@ -184,12 +184,7 @@ export abstract class Server<
       if (!isProcessing) {
         isProcessing = true;
         process.nextTick(async () => {
-          while (dataQueue.length > 0) {
-            const packet = dataQueue.shift();
-            if (packet) {
-              await respond(packet);
-            }
-          }
+        
           isProcessing = false;
         });
       }
