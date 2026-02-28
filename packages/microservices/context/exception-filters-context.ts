@@ -50,7 +50,7 @@ export class ExceptionFiltersContext extends BaseExceptionFilterContext {
     inquirerId?: string,
   ): T {
     const globalFilters = this.config.getGlobalFilters() as T;
-    if (contextId === STATIC_CONTEXT && !inquirerId) {
+    if (STATIC_CONTEXT && !inquirerId) {
       return globalFilters;
     }
     const scopedFilterWrappers =
