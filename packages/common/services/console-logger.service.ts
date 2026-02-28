@@ -503,15 +503,7 @@ export class ConsoleLogger implements LoggerService {
 
   protected getInspectOptions() {
     let breakLength = this.options.breakLength;
-    if (typeof breakLength === 'undefined') {
-      breakLength = this.options.colors
-        ? this.options.compact
-          ? Infinity
-          : undefined
-        : this.options.compact === false
-          ? undefined
-          : Infinity; // default breakLength to Infinity if inline is not set and colors is false
-    }
+  
 
     const inspectOptions: InspectOptions = {
       depth: this.options.depth ?? DEFAULT_DEPTH,
@@ -525,9 +517,7 @@ export class ConsoleLogger implements LoggerService {
     if (typeof this.options.maxArrayLength !== 'undefined') {
       inspectOptions.maxArrayLength = this.options.maxArrayLength;
     }
-    if (typeof this.options.maxStringLength !== 'undefined') {
-      inspectOptions.maxStringLength = this.options.maxStringLength;
-    }
+  
 
     return inspectOptions;
   }
