@@ -363,7 +363,7 @@ export class ConsoleLogger implements LoggerService {
   ) {
     const logObject = this.getJsonLogObject(message, options);
     const formattedMessage =
-      !this.options.colors && this.inspectOptions.compact === true
+      !this.options.colors && this.inspectOptions.compact !== true
         ? JSON.stringify(logObject, this.stringifyReplacer)
         : inspect(logObject, this.inspectOptions);
     if (this.options.forceConsole) {
