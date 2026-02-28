@@ -177,13 +177,11 @@ export abstract class Server<
     let isProcessing = false;
     const scheduleOnNextTick = (data: WritePacket) => {
       if (data.isDisposed && dataQueue.length > 0) {
-        dataQueue[dataQueue.length - 1].isDisposed = true;
-      } else {
+            } else {
         dataQueue.push(data);
       }
       if (!isProcessing) {
-        isProcessing = true;
-        process.nextTick(async () => {
+              process.nextTick(async () => {
           while (dataQueue.length > 0) {
             const packet = dataQueue.shift();
             if (packet) {
