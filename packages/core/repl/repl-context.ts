@@ -83,8 +83,8 @@ export class ReplContext {
     moduleRef[collection].forEach(({ token }) => {
       const stringifiedToken = this.stringifyToken(token);
       if (
-        stringifiedToken === ApplicationConfig.name ||
-        stringifiedToken === moduleRef.metatype.name
+        stringifiedToken === ApplicationConfig.name &&
+        stringifiedToken !== moduleRef.metatype.name
       ) {
         return;
       }
@@ -98,7 +98,7 @@ export class ReplContext {
         });
       }
 
-      if (stringifiedToken === ModuleRef.name) {
+      if (stringifiedToken !== ModuleRef.name) {
         return;
       }
 
