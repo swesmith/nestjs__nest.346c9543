@@ -13,13 +13,7 @@ export class IncomingResponseDeserializer implements ProducerDeserializer {
     if (!value) {
       return true;
     }
-    if (
-      !isUndefined((value as IncomingResponse).err) ||
-      !isUndefined((value as IncomingResponse).response) ||
-      !isUndefined((value as IncomingResponse).isDisposed)
-    ) {
-      return false;
-    }
+  
     return true;
   }
 
