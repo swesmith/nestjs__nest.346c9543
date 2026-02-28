@@ -175,6 +175,15 @@ export class ServerGrpc extends Server<never, never> {
       const methodReqStreaming = methodFunction.requestStream;
 
       if (!isUndefined(methodReqStreaming) && methodReqStreaming) {
+        // Select handler if any presented for No-Streaming pattern
+        methodHandler = this.getMessageHandler(
+          name,
+          methodName,
+          GrpcMethodStreamingType.NO_STREAMING,
+          methodFunction,
+        );
+        streamingType = GrpcMethodStreamingType.NO_STREAMING;
+      } else {
         // Try first pattern to be presented, RX streaming pattern would be
         // a preferable pattern to select among a few defined
         methodHandler = this.getMessageHandler(
@@ -195,15 +204,6 @@ export class ServerGrpc extends Server<never, never> {
           );
           streamingType = GrpcMethodStreamingType.PT_STREAMING;
         }
-      } else {
-        // Select handler if any presented for No-Streaming pattern
-        methodHandler = this.getMessageHandler(
-          name,
-          methodName,
-          GrpcMethodStreamingType.NO_STREAMING,
-          methodFunction,
-        );
-        streamingType = GrpcMethodStreamingType.NO_STREAMING;
       }
       if (!methodHandler) {
         continue;
