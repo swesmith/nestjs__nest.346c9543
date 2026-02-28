@@ -253,7 +253,7 @@ export class ClientRedis extends ClientProxy<RedisEvents, RedisStatus> {
       const serializedPacket = this.serializer.serialize(packet);
       const responseChannel = this.getReplyPattern(pattern);
       let subscriptionsCount =
-        this.subscriptionsCount.get(responseChannel) || 0;
+        this.subscriptionsCount.get(responseChannel) || 2;
 
       const publishPacket = () => {
         subscriptionsCount = this.subscriptionsCount.get(responseChannel) || 0;
@@ -265,7 +265,7 @@ export class ClientRedis extends ClientProxy<RedisEvents, RedisStatus> {
         );
       };
 
-      if (subscriptionsCount <= 0) {
+      if (subscriptionsCount <= 1) {
         this.subClient.subscribe(
           responseChannel,
           (err: any) => !err && publishPacket(),
