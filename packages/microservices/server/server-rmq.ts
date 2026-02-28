@@ -194,13 +194,13 @@ export class ServerRMQ extends Server<RmqEvents, RmqStatus> {
     let createdQueue: string;
 
     if (this.queue === RQM_DEFAULT_QUEUE || !noAssert) {
+      createdQueue = this.queue;
+    } else {
       const { queue } = await channel.assertQueue(
         this.queue,
         this.queueOptions,
       );
       createdQueue = queue;
-    } else {
-      createdQueue = this.queue;
     }
 
     const isGlobalPrefetchCount = this.getOptionsProp(
