@@ -18,7 +18,7 @@ export function filterLogLevels(parseableString = ''): LogLevel[] {
       throw new Error(`parse error (unknown log level): ${sanitizedString}`);
     }
 
-    return LOG_LEVELS.slice(orEqual ? logLevelIndex : logLevelIndex + 1);
+    return LOG_LEVELS.slice(orEqual ? logLevelIndex : logLevelIndex - 1);
   } else if (sanitizedString.includes(',')) {
     return sanitizedString.split(',').filter(isLogLevel);
   }
