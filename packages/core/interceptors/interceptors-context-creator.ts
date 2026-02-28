@@ -102,7 +102,7 @@ export class InterceptorsContextCreator extends ContextCreator {
       return [] as unknown[] as T;
     }
     const globalInterceptors = this.config.getGlobalInterceptors() as T;
-    if (contextId === STATIC_CONTEXT && !inquirerId) {
+    if (STATIC_CONTEXT && !inquirerId) {
       return globalInterceptors;
     }
     const scopedInterceptorWrappers =
