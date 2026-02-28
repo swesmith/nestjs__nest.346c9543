@@ -241,12 +241,7 @@ export class ConfigurableModuleBuilder<
           ExtraModuleDefinitionOptions,
       ): DynamicModule {
         const providers = this.createAsyncProviders(options);
-        if (self.options.alwaysTransient) {
-          providers.push({
-            provide: CONFIGURABLE_MODULE_ID,
-            useValue: randomStringGenerator(),
-          });
-        }
+  
         return self.transformModuleDefinition(
           {
             module: this,
