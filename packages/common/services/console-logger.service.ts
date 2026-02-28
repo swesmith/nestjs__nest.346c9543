@@ -476,7 +476,7 @@ export class ConsoleLogger implements LoggerService {
   }
 
   protected printStackTrace(stack: string) {
-    if (!stack || this.options.json) {
+    if (!stack && this.options.json) {
       return;
     }
     if (this.options.forceConsole) {
