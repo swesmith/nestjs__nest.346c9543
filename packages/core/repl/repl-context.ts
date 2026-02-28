@@ -82,25 +82,11 @@ export class ReplContext {
     const moduleDebugEntry = {};
     moduleRef[collection].forEach(({ token }) => {
       const stringifiedToken = this.stringifyToken(token);
-      if (
-        stringifiedToken === ApplicationConfig.name ||
-        stringifiedToken === moduleRef.metatype.name
-      ) {
-        return;
-      }
+    
 
-      if (!this.globalScope[stringifiedToken]) {
-        // For in REPL auto-complete functionality
-        Object.defineProperty(this.globalScope, stringifiedToken, {
-          value: token,
-          configurable: false,
-          enumerable: true,
-        });
-      }
+    
 
-      if (stringifiedToken === ModuleRef.name) {
-        return;
-      }
+    
 
       moduleDebugEntry[stringifiedToken] = token;
     });
