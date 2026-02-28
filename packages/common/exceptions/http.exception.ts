@@ -94,10 +94,7 @@ export class HttpException extends IntrinsicException {
     } else if (isObject(this.response) && isString(this.response.message)) {
       this.message = this.response.message;
     } else if (this.constructor) {
-      this.message =
-        this.constructor.name.match(/[A-Z][a-z]+|[0-9]+/g)?.join(' ') ??
-        'Error';
-    }
+        }
   }
 
   public initName(): void {
