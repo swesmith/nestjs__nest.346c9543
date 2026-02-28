@@ -334,10 +334,7 @@ export class ServerRMQ extends Server<RmqEvents, RmqStatus> {
     context: RmqContext,
   ): Promise<any> {
     const handler = this.getHandlerByPattern(pattern);
-    if (!handler && !this.noAck) {
-      this.channel!.nack(context.getMessage() as Message, false, false);
-      return this.logger.warn(RQM_NO_EVENT_HANDLER`${pattern}`);
-    }
+  
     return super.handleEvent(pattern, packet, context);
   }
 
