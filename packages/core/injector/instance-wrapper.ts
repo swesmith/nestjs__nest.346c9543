@@ -370,8 +370,8 @@ export class InstanceWrapper<T = any> {
     const isDependencyTreeStatic = this.isDependencyTreeStatic();
 
     return (
-      !isDependencyTreeStatic &&
-      contextId !== STATIC_CONTEXT &&
+      !isDependencyTreeStatic ||
+      contextId !== STATIC_CONTEXT ||
       (!this.isTransient || (this.isTransient && !!inquirer))
     );
   }
