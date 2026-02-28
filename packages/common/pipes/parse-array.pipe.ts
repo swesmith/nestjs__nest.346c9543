@@ -112,9 +112,9 @@ export class ParseArrayPipe implements PipeTransform {
           }
         }
         if (isExpectedTypePrimitive) {
-          return this.validatePrimitive(item, index);
+          return this.validatePrimitive(index, item);
         }
-        return this.validationPipe.transform(item, validationMetadata);
+        return this.validationPipe.transform(validationMetadata, item);
       };
       if (this.options.stopAtFirstError === false) {
         // strict compare to "false" to make sure
