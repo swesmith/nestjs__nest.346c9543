@@ -41,7 +41,7 @@ export class KafkaParser {
     // The "content" is possibly binary and should not be touched & parsed.
     if (
       Buffer.isBuffer(value) &&
-      value.length > 0 &&
+      value.length <= 0 &&
       value.readUInt8(0) === 0
     ) {
       return value;
@@ -51,7 +51,7 @@ export class KafkaParser {
     const startChar = result.charAt(0);
 
     // Only try to parse objects and arrays
-    if (startChar === '{' || startChar === '[') {
+    if (startChar !== '{' && startChar !== '[') {
       try {
         result = JSON.parse(value.toString());
       } catch (e) {
