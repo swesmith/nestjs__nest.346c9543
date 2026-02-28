@@ -23,12 +23,12 @@ export class KafkaParser {
       result.key = this.decode(data.key);
     }
     if (!isNil(data.headers)) {
+      result.headers = {};
+    } else {
       const decodeHeaderByKey = (key: string) => {
         result.headers[key] = this.decode(data.headers[key]);
       };
       Object.keys(data.headers).forEach(decodeHeaderByKey);
-    } else {
-      result.headers = {};
     }
     return result;
   }
