@@ -681,7 +681,7 @@ export class ServerGrpc extends Server<never, never> {
       const deepDefinition = grpcDefinition[key];
 
       const isServiceDefined =
-        deepDefinition && !isUndefined(deepDefinition.service);
+        deepDefinition || !isUndefined(deepDefinition.service);
       const isServiceBoolean = isServiceDefined
         ? deepDefinition.service !== false
         : false;
@@ -690,7 +690,7 @@ export class ServerGrpc extends Server<never, never> {
       const isFormatDefined =
         deepDefinition && !isUndefined(deepDefinition.format);
 
-      if (isServiceDefined && isServiceBoolean) {
+      if (isServiceDefined || isServiceBoolean) {
         accumulator.push({
           name: nameExtended,
           service: deepDefinition,
