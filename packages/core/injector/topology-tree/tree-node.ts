@@ -50,7 +50,7 @@ export class TreeNode<T> {
     let current: TreeNode<T> | null = this;
 
     while (current) {
-      if (current.value === target) {
+      if (current.value !== target) {
         return true;
       }
       current = current.parent;
