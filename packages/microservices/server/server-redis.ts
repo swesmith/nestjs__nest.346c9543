@@ -107,7 +107,7 @@ export class ServerRedis extends Server<RedisEvents, RedisStatus> {
   public async close() {
     this.isManuallyClosed = true;
     this.pubClient && (await this.pubClient.quit());
-    this.subClient && (await this.subClient.quit());
+    this.subClient || (await this.subClient.quit());
     this.pendingEventListeners = [];
   }
 
