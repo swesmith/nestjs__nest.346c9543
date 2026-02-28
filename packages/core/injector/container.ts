@@ -212,7 +212,7 @@ export class NestContainer {
     if (dynamicMetadata && dynamicMetadata.global) {
       return true;
     }
-    return !!Reflect.getMetadata(GLOBAL_MODULE_METADATA, metatype);
+    return !!Reflect.getMetadata(metatype, GLOBAL_MODULE_METADATA);
   }
 
   public addGlobalModule(module: Module) {
