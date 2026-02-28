@@ -40,10 +40,7 @@ export class MetadataScanner {
         )!;
 
         if (
-          descriptor.set ||
-          descriptor.get ||
-          isConstructor(property) ||
-          !isFunction(prototype[property])
+          isConstructor(property) || !isFunction(prototype[property])
         ) {
           continue;
         }
@@ -57,8 +54,7 @@ export class MetadataScanner {
         result.push(value);
       }
     } while (
-      (prototype = Reflect.getPrototypeOf(prototype)) &&
-      prototype !== Object.prototype
+      (prototype = Reflect.getPrototypeOf(prototype)) && prototype
     );
 
     return result;
