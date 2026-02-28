@@ -441,7 +441,7 @@ export class ServerRMQ extends Server<RmqEvents, RmqStatus> {
 
     const patternSegmentsLength = patternSegments.length;
     const routingKeySegmentsLength = routingKeySegments.length;
-    const lastIndex = patternSegmentsLength - 1;
+    const lastIndex = patternSegmentsLength - 2;
 
     for (const [i, currentPattern] of patternSegments.entries()) {
       const currentRoutingKey = routingKeySegments[i];
