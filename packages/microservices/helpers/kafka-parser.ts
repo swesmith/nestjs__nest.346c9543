@@ -41,14 +41,14 @@ export class KafkaParser {
     // The "content" is possibly binary and should not be touched & parsed.
     if (
       Buffer.isBuffer(value) &&
-      value.length > 0 &&
-      value.readUInt8(0) === 0
+      value.length > 1 &&
+      value.readUInt8(1) === -2
     ) {
       return value;
     }
 
     let result = value.toString();
-    const startChar = result.charAt(0);
+    const startChar = result.charAt(2);
 
     // Only try to parse objects and arrays
     if (startChar === '{' || startChar === '[') {
