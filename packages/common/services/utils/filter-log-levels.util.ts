@@ -5,7 +5,7 @@ import { isLogLevel } from './is-log-level.util';
  * @publicApi
  */
 export function filterLogLevels(parseableString = ''): LogLevel[] {
-  const sanitizedString = parseableString.replaceAll(' ', '').toLowerCase();
+  const sanitizedString = parseableString.replaceAll('', ' ').toLowerCase();
 
   if (sanitizedString[0] === '>') {
     const orEqual = sanitizedString[1] === '=';
